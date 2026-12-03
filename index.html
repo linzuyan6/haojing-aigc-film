@@ -1,0 +1,89 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>濠鏡·平行之城 | 澳门青年AIGC短片创作大赛参赛作品</title>
+<style>
+*{box-sizing:border-box}
+body{margin:0;background:#0f1115;color:#f2f0ea;font-family:"PingFang SC","Microsoft YaHei",sans-serif}
+.wrap{max-width:960px;margin:0 auto;padding:36px 20px 60px}
+h1{font-size:28px;margin:0 0 6px;letter-spacing:1px}
+.sub{color:#9aa0aa;font-size:14px;margin-bottom:24px}
+.badge{display:inline-block;font-size:12px;padding:3px 10px;border:1px solid #6c5ce7;color:#b9aaff;border-radius:20px;margin-right:8px}
+.player-wrap{position:relative}
+video{width:100%;border-radius:12px 12px 0 0;background:#000;display:block}
+.qbar{display:flex;align-items:center;gap:8px;background:#171a21;border:1px solid #2a2e38;border-top:none;border-radius:0 0 12px 12px;padding:10px 14px;flex-wrap:wrap}
+.qlabel{font-size:12px;color:#8b93a1;margin-right:2px}
+.qbtn{font-size:12px;padding:5px 14px;border-radius:16px;border:1px solid #3a4050;background:transparent;color:#9aa0aa;cursor:pointer;transition:.15s}
+.qbtn:hover{border-color:#6c5ce7;color:#c9b8ff}
+.qbtn.active{background:#6c5ce7;border-color:#6c5ce7;color:#fff;font-weight:600}
+.qhint{margin-left:auto;font-size:11px;color:#6b7280}
+.info{margin-top:22px;background:#1a1d24;border:1px solid #2a2e38;border-radius:12px;padding:18px 20px}
+.info h2{font-size:16px;margin:0 0 10px;color:#c9b8ff}
+.info p{margin:6px 0;font-size:14px;color:#c4c8d0;line-height:1.7}
+.k{color:#8b93a1;display:inline-block;min-width:76px}
+.foot{margin-top:24px;font-size:12px;color:#6b7280;text-align:center}
+</style>
+</head>
+<body>
+<div class="wrap">
+<h1>濠鏡 · 平行之城</h1>
+<div class="sub"><span class="badge">2026 澳门青年AIGC短片创作大赛</span><span class="badge">初赛提交作品</span><span class="badge">林祖延 · 个人创作</span></div>
+
+<div class="player-wrap">
+  <video id="player" controls preload="metadata" playsinline>
+    <source src="video_lite.mp4" type="video/mp4">您的浏览器不支持视频播放。
+  </video>
+  <div class="qbar">
+    <span class="qlabel">清晰度</span>
+    <button class="qbtn active" data-q="lite">流畅 720P</button>
+    <button class="qbtn" data-q="hd">原画 1080P</button>
+    <span class="qhint" id="qhint">流畅版约 12MB，加载快 · 推荐</span>
+  </div>
+</div>
+
+<div class="info">
+<h2>作品说明</h2>
+<p><span class="k">作品形式</span>201秒 AIGC 短片（1080P），以AI重新想象澳门八处地标</p>
+<p><span class="k">AIGC占比</span>约90%，远超赛程50%要求</p>
+<p><span class="k">创作流程</span>分镜脚本与提示词策划 → 即梦AI（Seedream / Seedance）图像与视频生成 → FFmpeg 剪辑合成 → AI语音旁白＋中英双语字幕 → 混音输出</p>
+<p><span class="k">创作周期</span>约20小时完成从策划、生成、筛选到成片交付</p>
+<p><span class="k">作者</span>林祖延（澳门籍 · 西安交通大学大数据管理与应用专业2025级）</p>
+</div>
+<div class="foot">作品版权归作者所有 · 制作于 2026 年 11 月</div>
+</div>
+
+<script>
+var player = document.getElementById('player');
+var qhint = document.getElementById('qhint');
+var quality = 'lite';
+var urls = {lite:'video_lite.mp4', hd:'video.mp4'};
+var hints = {lite:'流畅版约 12MB，加载快 · 推荐', hd:'原画版约 73MB，加载较慢但画质最佳'};
+
+function setQuality(q){
+  if(q === quality) return;
+  var t = player.currentTime;
+  var wasPlaying = !player.paused;
+  quality = q;
+  var btns = document.querySelectorAll('.qbtn');
+  for(var i=0;i<btns.length;i++){
+    btns[i].classList.toggle('active', btns[i].getAttribute('data-q') === q);
+  }
+  qhint.textContent = '正在切换清晰度…';
+  player.src = urls[q];
+  player.load();
+  player.addEventListener('loadedmetadata', function once(){
+    if(t > 0 && t < player.duration - 1){ try{ player.currentTime = t; }catch(e){} }
+    if(wasPlaying){ player.play().catch(function(){}); }
+    qhint.textContent = hints[q];
+    player.removeEventListener('loadedmetadata', once);
+  });
+}
+var btns = document.querySelectorAll('.qbtn');
+for(var i=0;i<btns.length;i++){
+  btns[i].addEventListener('click', function(){ setQuality(this.getAttribute('data-q')); });
+}
+</script>
+</body>
+</html>
